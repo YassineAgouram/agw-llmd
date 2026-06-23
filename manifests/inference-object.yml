@@ -1,0 +1,13 @@
+apiVersion: inference.networking.x-k8s.io/v1alpha2
+kind: InferenceObjective
+metadata:
+  name: llmd-model
+  namespace: llmd-workshop
+spec:
+  # Reference to the InferencePool that serves this model
+  poolRef:
+    name: llmd-pool
+  # Priority controls scheduling order in the EPP.
+  # Higher values = higher priority. Default (unset) is treated as 0.
+  # Positive values are served before default; negative values after.
+  priority: 0
